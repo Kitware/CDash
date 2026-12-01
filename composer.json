@@ -31,7 +31,7 @@
     "laravel/ui": "4.6.3",
     "lcobucci/jwt": "5.6.1",
     "league/flysystem-aws-s3-v3": "^3.29",
-    "mll-lab/laravel-graphiql": "4.1.0",
+    "mll-lab/laravel-graphiql": "4.2.0",
     "nuwave/lighthouse": "6.72.5",
     "pear/archive_tar": "1.6.1",
     "scaler-tech/laravel-saml2": "2.7.2",
