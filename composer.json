@@ -44,7 +44,7 @@
   "require-dev": {
     "ext-zip": "*",
     "fakerphp/faker": "1.24.1",
-    "friendsofphp/php-cs-fixer": "3.95.27",
+    "friendsofphp/php-cs-fixer": "3.95.32",
     "larastan/larastan": "3.13.2",
     "laravel/dusk": "8.9.0",
     "mockery/mockery": "1.6.15",
