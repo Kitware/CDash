@@ -13724,15 +13724,6 @@ parameters:
 
 		-
 			rawMessage: '''
-				Call to deprecated method getConfig() of class GuzzleHttp\Client:
-				ClientInterface::getConfig will be removed in guzzlehttp/guzzle:8.0.
-			'''
-			identifier: method.deprecated
-			count: 1
-			path: app/cdash/tests/test_authtoken.php
-
-		-
-			rawMessage: '''
 				Call to deprecated method uploadfile() of class KWWebTestCase:
 				12/09/2024  Use \Test\Traits\CreatesSubmissions instead
 			'''
