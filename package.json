@@ -62,7 +62,7 @@
     "@vitejs/plugin-vue": "^6.0.10",
     "@vitest/browser-webdriverio": "^5.0.0",
     "eslint": "^10.13.0",
-    "eslint-plugin-vue": "^10.11.1",
+    "eslint-plugin-vue": "^10.12.1",
     "globals": "^17.13.0",
     "postcss": "^8.5.33",
     "vite": "^8.3.5",
