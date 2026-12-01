@@ -27,7 +27,7 @@
     "guzzlehttp/guzzle": "7.15.2",
     "knplabs/github-api": "3.16.1",
     "laravel/framework": "13.43.0",
-    "laravel/socialite": "5.31.0",
+    "laravel/socialite": "5.33.0",
     "laravel/ui": "4.6.3",
     "lcobucci/jwt": "5.7.0",
     "league/flysystem-aws-s3-v3": "^3.29",
