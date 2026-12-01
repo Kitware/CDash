@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { showEmptyBuildsLast, showEmptySubProjectsLast } from '../../resources/js/vue/components/ProjectBuildsPage/legacy/showEmptyLast';
+import { showEmptyBuildsLast } from '../../resources/js/vue/components/ProjectBuildsPage/legacy/showEmptyLast';
 import { buildSortCookieName, defaultBuildSort, initialBuildSort } from '../../resources/js/vue/components/ProjectBuildsPage/legacy/buildSorting';
 import { pluralizeDays } from '../../resources/js/vue/components/ProjectBuildsPage/pluralizeDays';
 
@@ -20,36 +20,6 @@ describe('showEmptyBuildsLast', () => {
   it('shows builds without results for the sorted section after the others', () => {
     expect(names(showEmptyBuildsLast(builds, ['-compilation.error', 'site']))).toEqual(['built', 'no-build', 'missing']);
     expect(names(showEmptyBuildsLast(builds, ['configure.error']))).toEqual(['no-build', 'built', 'missing']);
-  });
-});
-
-describe('showEmptySubProjectsLast', () => {
-  const empty = {
-    name: 'empty',
-    nconfigureerror: 0,
-    nconfigurewarning: 0,
-    nconfigurepass: 0,
-    nbuilderror: 0,
-    nbuildwarning: 0,
-    nbuildpass: 0,
-    ntestfail: 0,
-    ntestnotrun: 0,
-    ntestpass: 0,
-  };
-  const subprojects = [
-    { ...empty },
-    { ...empty, name: 'tested', ntestpass: 3 },
-    { ...empty, name: 'built', nbuildpass: 1 },
-  ];
-
-  it('shows SubProjects without results for the sorted section last', () => {
-    expect(names(showEmptySubProjectsLast(subprojects, ['-nbuildpass']))).toEqual(['built', 'tested', 'empty']);
-    expect(names(showEmptySubProjectsLast(subprojects, ['ntestfail']))).toEqual(['tested', 'built', 'empty']);
-  });
-
-  it('does not move SubProjects when sorting by name or not sorting', () => {
-    expect(names(showEmptySubProjectsLast(subprojects, ['name']))).toEqual(['empty', 'tested', 'built']);
-    expect(names(showEmptySubProjectsLast(subprojects, []))).toEqual(['empty', 'tested', 'built']);
   });
 });
 

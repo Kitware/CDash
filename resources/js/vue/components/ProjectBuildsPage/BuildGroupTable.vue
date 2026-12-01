@@ -271,7 +271,7 @@
           :settings="settings"
           :selecting="selecting"
           :selected="selectedIds.includes(build.id)"
-          :class="index % 2 === 1 ? 'odd' : 'even'"
+          :class="index % 2 === 0 ? 'odd' : 'even'"
           valign="middle"
           data-test="build-row"
           @update:selected="(selected) => select(build, selected)"

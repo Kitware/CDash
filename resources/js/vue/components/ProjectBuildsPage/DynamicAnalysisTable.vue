@@ -93,7 +93,7 @@
         <tr
           v-for="(analysis, index) in sortedAnalyses"
           :key="rowKey(analysis)"
-          :class="index % 2 === 1 ? 'odd' : 'even'"
+          :class="index % 2 === 0 ? 'odd' : 'even'"
           data-test="dynamic-analysis-row"
         >
           <td

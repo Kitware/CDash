@@ -49,6 +49,20 @@ export function sortDirection(fields, field) {
 }
 
 /**
+ * The column a table is sorted by first.
+ *
+ * @param {string[]} fields The current sort order.
+ * @returns {string|null} The column's property, or null if the table isn't sorted.
+ */
+export function primarySortField(fields) {
+  if (fields.length === 0) {
+    return null;
+  }
+  const field = fields[0];
+  return field.startsWith('-') ? field.substring(1) : field;
+}
+
+/**
  * Parse a sort order saved in a cookie or given in the URL.
  *
  * @param {string|undefined|null} value e.g. "-compilation.error,buildname"

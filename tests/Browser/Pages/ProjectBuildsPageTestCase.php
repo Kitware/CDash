@@ -25,9 +25,10 @@ use Tests\BrowserTestCase;
 use Tests\Traits\CreatesProjects;
 
 /**
- * Shared setup for the browser tests of the project builds page (index.php and viewBuildGroup.php).
+ * Shared setup for the browser tests of the project builds page (index.php and viewBuildGroup.php), and of the
+ * SubProjects page (viewSubProjects.php), which summarizes the builds of each SubProject.
  *
- * The page is going to be rewritten, so these tests only interact with it through data-test attributes,
+ * The pages are going to be rewritten, so these tests only interact with them through data-test attributes,
  * URLs, cookies and the database.  Avoid selectors which depend on the page's markup or framework.
  */
 abstract class ProjectBuildsPageTestCase extends BrowserTestCase

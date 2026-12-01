@@ -40,6 +40,7 @@ const components = {
   'project-settings-page': () => import('./components/ProjectSettingsPage.vue'),
   'profile-page': () => import('./components/ProfilePage.vue'),
   'test-overview-page': () => import('./components/TestOverviewPage.vue'),
+  'view-sub-projects-page': () => import('./components/ViewSubProjectsPage.vue'),
 };
 
 const baseURL = document.getElementById('app').getAttribute('data-app-url');

@@ -54,15 +54,15 @@
           class="nob"
           style="cursor: pointer; text-align: center;"
           data-test="header-start-time"
-          :direction="direction('lastsubmission')"
-          @sort="(append) => sort('lastsubmission', append)"
+          :direction="direction('starttime')"
+          @sort="(append) => sort('starttime', append)"
         >
           <b>Start Time</b>
         </SortableHeader>
       </tr>
       <tr class="table-heading">
         <SortableHeader
-          v-for="column in COLUMNS"
+          v-for="column in RESULT_COLUMNS"
           :key="column.field"
           style="cursor: pointer; text-align: center;"
           :data-test="`header-${column.name}`"
@@ -78,7 +78,7 @@
       <tr
         v-for="(subproject, index) in sortedSubProjects"
         :key="subproject.name"
-        :class="index % 2 === 1 ? 'odd' : 'even'"
+        :class="index % 2 === 0 ? 'odd' : 'even'"
         data-test="subproject-row"
       >
         <td
@@ -94,13 +94,13 @@
         </td>
 
         <td
-          v-for="column in COLUMNS"
+          v-for="column in RESULT_COLUMNS"
           :key="column.field"
           align="center"
           :data-test="column.name"
-          :class="statusClass(subproject, column)"
+          :class="resultClass(subproject, column)"
         >
-          <span v-show="hasResults(subproject, column.section)">
+          <span v-show="sectionHasResults(subproject, column.section)">
             {{ subproject[column.field] }}
           </span>
         </td>
@@ -119,26 +119,14 @@
 </template>
 
 <script>
-import orderBy from '../shared/legacy/sorting/angularOrderBy';
-import { showEmptySubProjectsLast, subProjectHasResults } from './legacy/showEmptyLast';
-import { useSortFields } from '../shared/legacy/sorting/useSortFields';
-import SortableHeader from '../shared/legacy/sorting/SortableHeader.vue';
-
-const COLUMNS = [
-  { name: 'configure-errors', field: 'nconfigureerror', section: 'configure', title: 'Error', problem: 'error' },
-  { name: 'configure-warnings', field: 'nconfigurewarning', section: 'configure', title: 'Warning', problem: 'warning' },
-  { name: 'configure-passed', field: 'nconfigurepass', section: 'configure', title: 'Pass', problem: null },
-  { name: 'build-errors', field: 'nbuilderror', section: 'build', title: 'Error', problem: 'error' },
-  { name: 'build-warnings', field: 'nbuildwarning', section: 'build', title: 'Warning', problem: 'warning' },
-  { name: 'build-passed', field: 'nbuildpass', section: 'build', title: 'Pass', problem: null },
-  { name: 'tests-not-run', field: 'ntestnotrun', section: 'test', title: 'Not Run', problem: 'warning' },
-  { name: 'tests-failed', field: 'ntestfail', section: 'test', title: 'Fail', problem: 'error' },
-  { name: 'tests-passed', field: 'ntestpass', section: 'test', title: 'Pass', problem: null },
-];
+import orderBy from '../sorting/angularOrderBy';
+import { useSortFields } from '../sorting/useSortFields';
+import SortableHeader from '../sorting/SortableHeader.vue';
+import { RESULT_COLUMNS, resultClass, sectionHasResults, showEmptySubProjectsLast } from './subProjectResults';
 
 /**
- * The number of builds with and without problems for each of a set of SubProjects, e.g. the
- * dependencies of the SubProject being viewed.
+ * The results of each of a set of SubProjects, e.g. a project's SubProjects or the dependencies of the
+ * SubProject being viewed.
  */
 export default {
   name: 'SubProjectTable',
@@ -153,7 +141,7 @@ export default {
       required: true,
     },
 
-    /** SubProjects from the legacy index API. */
+    /** SubProjects from the legacy index or viewSubProjects API. */
     subprojects: {
       type: Array,
       required: true,
@@ -169,6 +157,7 @@ export default {
       required: true,
     },
 
+    /** Whether to show the SubProjects' start times, which only the viewSubProjects API returns. */
     showLastSubmission: {
       type: Boolean,
       default: false,
@@ -182,29 +171,12 @@ export default {
   },
 
   setup(props) {
-    return { COLUMNS, ...useSortFields(() => props.sortCookie) };
+    return { RESULT_COLUMNS, resultClass, sectionHasResults, ...useSortFields(() => props.sortCookie) };
   },
 
   computed: {
     sortedSubProjects() {
       return showEmptySubProjectsLast(orderBy(this.subprojects, this.sortFields), this.sortFields);
-    },
-  },
-
-  methods: {
-    hasResults(subproject, section) {
-      return subProjectHasResults(subproject, section);
-    },
-
-    /**
-     * Problems are highlighted, and sections without results aren't colored.
-     */
-    statusClass(subproject, column) {
-      const hasResults = this.hasResults(subproject, column.section);
-      if (column.problem !== null && subproject[column.field] > 0) {
-        return column.problem;
-      }
-      return hasResults ? 'normal' : '';
     },
   },
 };

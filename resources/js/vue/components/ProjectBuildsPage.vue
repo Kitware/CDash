@@ -162,6 +162,7 @@ import LegacyFilters from './shared/legacy/filters/LegacyFilters.vue';
 import orderBy from './shared/legacy/sorting/angularOrderBy';
 import { savedNumPerPage } from './shared/legacy/pagination/paging';
 import TimelineChart from './shared/legacy/timeline/TimelineChart.vue';
+import SubProjectTable from './shared/legacy/subprojects/SubProjectTable.vue';
 import LegacyApi from './ProjectBuildsPage/legacy/LegacyApi';
 import { buildSortCookieName, initialBuildSort } from './ProjectBuildsPage/legacy/buildSorting';
 import BuildGroupTable from './ProjectBuildsPage/BuildGroupTable.vue';
@@ -169,7 +170,6 @@ import CoverageTable from './ProjectBuildsPage/CoverageTable.vue';
 import DynamicAnalysisTable from './ProjectBuildsPage/DynamicAnalysisTable.vue';
 import ParentBuildInfo from './ProjectBuildsPage/ParentBuildInfo.vue';
 import SettingsMenu from './ProjectBuildsPage/SettingsMenu.vue';
-import SubProjectTable from './ProjectBuildsPage/SubProjectTable.vue';
 
 const AUTO_REFRESH_COOKIE = 'cdash_refresh';
 
