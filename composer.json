@@ -24,7 +24,7 @@
     "ext-xml": "*",
     "ext-zlib": "*",
     "directorytree/ldaprecord-laravel": "3.4.3",
-    "guzzlehttp/guzzle": "7.15.2",
+    "guzzlehttp/guzzle": "8.6.0",
     "knplabs/github-api": "3.16.1",
     "laravel/framework": "13.43.0",
     "laravel/socialite": "5.33.0",
