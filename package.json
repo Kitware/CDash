@@ -31,7 +31,7 @@
     "angular-ui-sortable": "^0.19.0",
     "ansi_up": "^6.0.6",
     "as-jqplot": "^1.0.8",
-    "autoprefixer": "^10.6.1",
+    "autoprefixer": "^10.7.0",
     "axios": "^1.21",
     "bootstrap": "^4.6.2",
     "core-js": "^3.51.0",
