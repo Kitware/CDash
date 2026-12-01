@@ -1986,7 +1986,7 @@ parameters:
 		-
 			rawMessage: Cannot access offset 'progress' on mixed.
 			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
+			count: 2
 			path: app/Http/Submission/Handlers/BazelJSONHandler.php
 
 		-
@@ -2009,12 +2009,6 @@ parameters:
 
 		-
 			rawMessage: Cannot access offset 0 on mixed.
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: app/Http/Submission/Handlers/BazelJSONHandler.php
-
-		-
-			rawMessage: 'Cannot access offset int<min, -1>|int<1, max>|non-falsy-string on mixed.'
 			identifier: offsetAccess.nonOffsetAccessible
 			count: 1
 			path: app/Http/Submission/Handlers/BazelJSONHandler.php
@@ -6682,7 +6676,7 @@ parameters:
 			path: app/cdash/app/Controller/Api/QueryTests.php
 
 		-
-			rawMessage: 'Parameter #2 $offset of function substr expects int, float|int given.'
+			rawMessage: 'Parameter #2 $offset of function substr expects int, float|int<-101, max> given.'
 			identifier: argument.type
 			count: 1
 			path: app/cdash/app/Controller/Api/QueryTests.php
@@ -13528,7 +13522,7 @@ parameters:
 			path: app/cdash/tests/test_aggregatecoverage.php
 
 		-
-			rawMessage: 'Only booleans are allowed in an if condition, int<0, 1>|true given.'
+			rawMessage: 'Only booleans are allowed in an if condition, int|true given.'
 			identifier: if.condNotBoolean
 			count: 1
 			path: app/cdash/tests/test_aggregatecoverage.php
@@ -15255,19 +15249,19 @@ parameters:
 		-
 			rawMessage: Cannot access offset 'numtestfail' on mixed.
 			identifier: offsetAccess.nonOffsetAccessible
-			count: 3
+			count: 2
 			path: app/cdash/tests/test_filtertestlabels.php
 
 		-
 			rawMessage: Cannot access offset 'numtestnotrun' on mixed.
 			identifier: offsetAccess.nonOffsetAccessible
-			count: 4
+			count: 2
 			path: app/cdash/tests/test_filtertestlabels.php
 
 		-
 			rawMessage: Cannot access offset 'numtestpass' on mixed.
 			identifier: offsetAccess.nonOffsetAccessible
-			count: 3
+			count: 2
 			path: app/cdash/tests/test_filtertestlabels.php
 
 		-
@@ -15604,6 +15598,12 @@ parameters:
 			rawMessage: Foreach key variable $name is never read.
 			identifier: foreach.unusedKey
 			count: 1
+			path: app/cdash/tests/test_issuecreation.php
+
+		-
+			rawMessage: 'Parameter #1 $string of function strspn expects string, (int|string) given.'
+			identifier: argument.type
+			count: 2
 			path: app/cdash/tests/test_issuecreation.php
 
 		-
@@ -16152,7 +16152,7 @@ parameters:
 		-
 			rawMessage: Cannot access offset 'label' on mixed.
 			identifier: offsetAccess.nonOffsetAccessible
-			count: 10
+			count: 5
 			path: app/cdash/tests/test_multiplesubprojects.php
 
 		-
@@ -17976,7 +17976,7 @@ parameters:
 		-
 			rawMessage: Cannot access offset 'numchildren' on mixed.
 			identifier: offsetAccess.nonOffsetAccessible
-			count: 2
+			count: 1
 			path: app/cdash/tests/trilinos_submission_test.php
 
 		-
