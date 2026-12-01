@@ -314,6 +314,13 @@ class ProjectMembersPageTest extends BrowserTestCase
                         ->assertMissing('@role-text')
                         ->assertSelected('@role-select', 'USER')
                         ->select('@role-select', 'ADMINISTRATOR')
+                        // The page doesn't show when the change is saved, so reloading too early shows the old role.
+                        ->waitUsing(
+                            5,
+                            100,
+                            fn (): bool => $this->project->administrators()->whereKey($this->users['normal']->id)->exists(),
+                            'Waited %s seconds for the new role to be saved.',
+                        )
                         ->refresh()
                         ->waitFor('@role-select')
                         ->assertMissing('@role-text')
@@ -510,33 +517,30 @@ class ProjectMembersPageTest extends BrowserTestCase
 
         self::assertEmpty($this->project->users()->get());
 
+        // Logging in again while the reloaded page's requests are still running can leave the
+        // browser logged out, so the whole workflow uses one session.
         $this->browse(function (Browser $browser) use ($user): void {
             $browser->loginAs($user)
                 ->visit("/projects/{$this->project->id}/members")
                 ->waitFor('@join-project-button')
                 ->assertMissing('@leave-project-button')
-                ->click('@join-project-button')
-                ->waitForReload()
-            ;
-        });
-
-        self::assertContains($user->id, $this->project->users()->pluck('id'));
-        self::assertCount(1, $this->project->users()->get());
-
-        $this->browse(function (Browser $browser) use ($user): void {
-            $browser->loginAs($user)
-                ->visit("/projects/{$this->project->id}/members")
+                ->waitForReload(fn (Browser $browser) => $browser->click('@join-project-button'))
                 ->waitFor('@leave-project-button')
                 ->assertMissing('@join-project-button')
-                ->assertMissing('@leave-project-modal')
+            ;
+
+            self::assertContains($user->id, $this->project->users()->pluck('id'));
+            self::assertCount(1, $this->project->users()->get());
+
+            $browser->assertMissing('@leave-project-modal')
                 ->click('@leave-project-button')
                 ->waitFor('@leave-project-modal')
                 ->click('@leave-project-modal-cancel-button')
                 ->waitUntilMissing('@leave-project-modal')
                 ->assertVisible('@leave-project-button')
                 ->click('@leave-project-button')
-                ->click('@leave-project-modal-button')
-                ->waitForReload()
+                ->waitForReload(fn (Browser $browser) => $browser->click('@leave-project-modal-button'))
+                ->waitFor('@join-project-button')
             ;
         });
 
