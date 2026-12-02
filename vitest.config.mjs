@@ -57,6 +57,12 @@ export default defineConfig({
               hostname: 'selenium',
               port: 4444,
               path: '/wd/hub',
+              capabilities: {
+                // The provider switches into the test iframe with switchFrame(),
+                // which WebdriverIO 10 removed from WebDriver BiDi sessions
+                // (https://github.com/vitest-community/vitest-webdriverio/issues/9).
+                'wdio:enforceWebDriverClassic': true,
+              },
             }),
             instances: [{ browser: 'chrome' }],
             // Recording a trace serializes the locator of every expect.element(),

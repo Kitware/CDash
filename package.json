@@ -68,6 +68,6 @@
     "vite": "^8.3.8",
     "vitest": "^5.1.1",
     "vitest-browser-vue": "^3.1.0",
-    "webdriverio": "^9.33.1"
+    "webdriverio": "^10.2.0"
   }
 }
