@@ -6,6 +6,7 @@ namespace App\Console\Commands;
 
 use App\Enums\SubmissionStatus;
 use App\Models\Submission;
+use App\Utils\ConsoleUtils;
 use Carbon\CarbonInterface;
 use Illuminate\Console\Command;
 use Illuminate\Support\Carbon;
@@ -84,21 +85,13 @@ class ShowSubmission extends Command
     }
 
     /**
-     * Split text into lines that print as written: console markup is escaped, and control characters other than tabs,
-     * including the C1 controls U+0080 to U+009F, are shown as \xNN so that they can't act on the terminal.
+     * Split text into lines that print as written, with their control characters escaped and console markup escaped.
      *
      * @return array<string>
      */
     private static function printableLines(string $text): array
     {
-        return array_map(
-            fn (string $line): string => OutputFormatter::escape((string) preg_replace_callback(
-                '/[\x00-\x08\x0B-\x1F\x7F]|\xC2[\x80-\x9F]/',
-                fn (array $match): string => sprintf('\x%02X', ord($match[0][-1])),
-                $line,
-            )),
-            explode("\n", str_replace(["\r\n", "\r"], "\n", $text)),
-        );
+        return array_map(OutputFormatter::escape(...), explode("\n", ConsoleUtils::printable($text)));
     }
 
     private function showBuild(Submission $submission): void
@@ -188,13 +181,7 @@ class ShowSubmission extends Command
             }
             return "{$path} (" . number_format((int) ceil(Storage::size($path) / 1024)) . ' KB)';
         } catch (Throwable $e) {
-            // Storage errors, such as the AWS SDK's, can spread their cause over several lines.
-            $message = trim($e->getPrevious()?->getMessage() ?? '');
-            if ($message === '') {
-                $message = trim($e->getMessage());
-            }
-            $cause = rtrim((string) preg_replace('/\s+/', ' ', $message), '. ');
-            return "{$path} (could not be checked: {$cause})";
+            return "{$path} (could not be checked: " . ConsoleUtils::errorCause($e) . ')';
         }
     }
 
