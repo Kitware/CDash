@@ -20,7 +20,7 @@
           :id="`filter${index + 1}`"
           :key="filter.key"
           class="filterFields"
-          :class="index % 2 === 0 ? 'treven' : 'trodd'"
+          :class="index % 2 === 0 ? 'trodd' : 'treven'"
           data-test="filter"
         >
           <div v-if="'filters' in filter">

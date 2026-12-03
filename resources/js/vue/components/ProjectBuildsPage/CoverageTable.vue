@@ -159,7 +159,7 @@
             v-show="!hiddenGroups.includes(group.id)"
             :key="rowKey(coverage)"
             class="child_row"
-            :class="index % 2 === 1 ? 'odd' : 'even'"
+            :class="index % 2 === 0 ? 'odd' : 'even'"
             data-test="coverage-row"
           >
             <td
@@ -223,7 +223,7 @@
           v-for="(coverage, index) in sorted(coverages)"
           :key="rowKey(coverage)"
           class="child_row"
-          :class="index % 2 === 1 ? 'odd' : 'even'"
+          :class="index % 2 === 0 ? 'odd' : 'even'"
           data-test="coverage-row"
         >
           <template v-if="childView">

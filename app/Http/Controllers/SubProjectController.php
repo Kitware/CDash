@@ -24,7 +24,8 @@ final class SubProjectController extends AbstractProjectController
     public function viewSubProjects(): View
     {
         $this->setProjectByName(request()->string('project'));
-        return $this->angular_view('viewSubProjects', 'SubProjects');
+        return $this->vue('view-sub-projects-page', 'SubProjects', enableDaisyUI: false)
+            ->with('showCalendar', true);
     }
 
     public function manageSubProject(): View
