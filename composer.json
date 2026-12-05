@@ -23,7 +23,7 @@
     "ext-simplexml": "*",
     "ext-xml": "*",
     "ext-zlib": "*",
-    "directorytree/ldaprecord-laravel": "3.4.3",
+    "directorytree/ldaprecord-laravel": "4.0.6",
     "guzzlehttp/guzzle": "8.6.0",
     "knplabs/github-api": "3.16.1",
     "laravel/framework": "13.44.1",
