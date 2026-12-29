@@ -60,7 +60,7 @@
     "@stylistic/eslint-plugin": "^5.10.0",
     "@vitejs/plugin-vue": "^6.1.2",
     "@vitest/browser-webdriverio": "^5.0.0",
-    "eslint": "^10.15.0",
+    "eslint": "^10.17.0",
     "eslint-plugin-vue": "^10.14.0",
     "globals": "^17.14.0",
     "postcss": "^8.5.35",
