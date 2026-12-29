@@ -50,7 +50,7 @@
     "sass-loader": "^17.2.0",
     "tailwindcss": "^3.4.17",
     "vue": "^3.5.48",
-    "vue-echarts": "^8.3.2",
+    "vue-echarts": "^8.4.0",
     "vue-loader": "^17.4.2",
     "vuedraggable": "^4.1.0",
     "webpack": "^5.105.4"
