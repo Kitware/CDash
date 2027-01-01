@@ -57,7 +57,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@stylistic/eslint-plugin": "^5.10.0",
+    "@stylistic/eslint-plugin": "^6.1.1",
     "@vitejs/plugin-vue": "^6.1.2",
     "@vitest/browser-webdriverio": "^5.0.0",
     "eslint": "^10.17.0",
